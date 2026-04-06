@@ -91,21 +91,13 @@ void showProfessorSummary(const ProfessorManager& manager) {
 
     const Professor* professors = manager.list();
     double total = 0.0;
-    double top = professors[0].getSalary();
-    int topPos = 0;
 
     for (int i = 0; i < manager.total(); i++) {
         total = total + professors[i].getSalary();
-        if (professors[i].getSalary() > top) {
-            top = professors[i].getSalary();
-            topPos = i;
-        }
     }
 
     cout << "Total Professors: " << manager.total() << endl;
     cout << "Average Salary: " << (total / manager.total()) << endl;
-    cout << "Top Professor: " << professors[topPos].getName() << endl;
-    cout << "Top Salary: " << top << endl;
 }
 
 void displayMenu() {
