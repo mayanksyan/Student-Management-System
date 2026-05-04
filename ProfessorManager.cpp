@@ -2,20 +2,12 @@
 
 #include <iostream>
 
-using namespace std;
-
-ProfessorManager::ProfessorManager() {
-    count = 0;
-}
-
-ProfessorManager::~ProfessorManager() {}
-
 int ProfessorManager::total() const {
-    return count;
+    return professorCount;
 }
 
 void ProfessorManager::add(const Professor& professor) {
-    if (count >= MAX_PROFESSORS) {
+    if (professorCount >= kMaxProfessors) {
         throw SimpleError("Cannot add more professors. Record limit reached.");
     }
 
@@ -23,29 +15,30 @@ void ProfessorManager::add(const Professor& professor) {
         throw SimpleError("Professor ID already exists. Use a unique ID.");
     }
 
-    professors[count] = professor;
-    count++;
+    professors[professorCount] = professor;
+    professorCount++;
 }
 
 void ProfessorManager::showAll() const {
-    if (count == 0) {
-        cout << "No professor records." << endl;
+    if (professorCount == 0) {
+        std::cout << "No professor records." << std::endl;
         return;
     }
 
-    cout << "Professor Count: " << count << endl;
+    const int totalProfessors = professorCount;
+    std::cout << "Professor Count: " << totalProfessors << std::endl;
 
-    for (int i = 0; i < count; i++) {
-        const Person* p = &professors[i];
-        cout << "Professor " << (i + 1) << endl;
-        p->display();
-        cout << "Fee: " << p->calculateFees() << endl;
-        cout << endl;
+    for (int i = 0; i < totalProfessors; ++i) {
+        const Professor& professor = professors[i];
+        std::cout << "Professor " << (i + 1) << std::endl;
+        professor.display();
+        std::cout << "Fee: " << professor.calculateFees() << std::endl;
+        std::cout << std::endl;
     }
 }
 
 int ProfessorManager::findById(int id) const {
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < professorCount; ++i) {
         if (professors[i].getId() == id) {
             return i;
         }
@@ -80,9 +73,10 @@ void ProfessorManager::removeById(int id) {
         throw SimpleError("Professor not found. Cannot delete non-existing record.");
     }
 
-    for (int i = index; i < count - 1; i++) {
+    // Shift the tail left by one to close the gap.
+    for (int i = index; i < professorCount - 1; ++i) {
         professors[i] = professors[i + 1];
     }
 
-    count--;
+    professorCount--;
 }

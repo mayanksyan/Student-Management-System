@@ -3,18 +3,15 @@
 
 #include "Student.h"
 
-using namespace std;
-
-const int MAX_STUDENTS = 200;
-
 class StudentManager {
 private:
-    Student students[MAX_STUDENTS];
-    int count;
+    static constexpr int kMaxStudents = 200;
+    Student students[kMaxStudents];
+    int studentCount{0};
 
 public:
-    StudentManager();
-    ~StudentManager();
+    StudentManager() = default;
+    ~StudentManager() = default;
 
     int total() const;
 

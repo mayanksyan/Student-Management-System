@@ -3,23 +3,28 @@
 
 #include "Person.h"
 
-using namespace std;
-
 class Professor : public Person {
 private:
-    string subject;
-    double salary;
+    std::string subject{"Unassigned"};
+    double salary{0.0};
 
 public:
     Professor();
-    Professor(int id, const string& name,
-              const string& subject, double salary);
+    Professor(int id,
+              const std::string& name,
+              const std::string& subject,
+              double salary,
+              const std::string& gender = "Unknown",
+              const std::string& email = "Unknown",
+              const std::string& phone = "Unknown",
+              const std::string& address = "Unknown",
+              const std::string& dateOfBirth = "Unknown");
     ~Professor();
 
-    string getSubject() const;
+    std::string getSubject() const;
     double getSalary() const;
 
-    void setSubject(const string& subject);
+    void setSubject(const std::string& subject);
     void setSalary(double salary);
 
     void display() const;

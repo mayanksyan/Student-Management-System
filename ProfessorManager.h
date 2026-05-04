@@ -3,18 +3,15 @@
 
 #include "Professor.h"
 
-using namespace std;
-
-const int MAX_PROFESSORS = 100;
-
 class ProfessorManager {
 private:
-    Professor professors[MAX_PROFESSORS];
-    int count;
+    static constexpr int kMaxProfessors = 100;
+    Professor professors[kMaxProfessors];
+    int professorCount{0};
 
 public:
-    ProfessorManager();
-    ~ProfessorManager();
+    ProfessorManager() = default;
+    ~ProfessorManager() = default;
 
     int total() const;
 

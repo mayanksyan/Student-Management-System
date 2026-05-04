@@ -6,211 +6,226 @@
 #include "ProfessorManager.h"
 #include "StudentManager.h"
 
-using namespace std;
+static std::string readLine(const std::string& prompt) {
+    std::cout << prompt;
+    std::string value;
+    // Use ws to consume leftover newlines before reading a full line.
+    std::getline(std::cin >> std::ws, value);
+    return value;
+}
+
+static void printHeader(const std::string& title) {
+    std::cout << std::endl;
+    std::cout << "=== " << title << " ===" << std::endl;
+}
 
 Student createStudent() {
-    cout << "Enter Student ID: ";
+    std::cout << "Enter Student ID (positive): ";
     int id;
-    cin >> id;
+    std::cin >> id;
 
-    cout << "Enter Student Name: ";
-    string name;
-    cin >> name;
+    std::string name = readLine("Enter Student Name (full): ");
+    std::string gender = readLine("Enter Gender (e.g., Male/Female/Other): ");
+    std::string email = readLine("Enter Email (e.g., name@example.com): ");
+    std::string phone = readLine("Enter Phone (digits): ");
+    std::string address = readLine("Enter Address (street, city): ");
+    std::string dateOfBirth = readLine("Enter Date of Birth (DD-MM-YYYY): ");
 
-    cout << "Enter Branch: ";
-    string branch;
-    cin >> branch;
+    std::cout << "Enter Roll Number (positive): ";
+    int rollNumber;
+    std::cin >> rollNumber;
 
-    cout << "Enter Semester: ";
+    std::string branch = readLine("Enter Branch (e.g., CSE): ");
+
+    std::cout << "Enter Semester (1-8): ";
     int semester;
-    cin >> semester;
+    std::cin >> semester;
 
-    cout << "Enter GPA: ";
+    std::cout << "Enter GPA (0.0-10.0): ";
     double gpa;
-    cin >> gpa;
+    std::cin >> gpa;
 
-    return Student(id, name, branch, semester, gpa);
+    return Student(id, name, branch, semester, gpa, rollNumber, gender, email, phone, address, dateOfBirth);
 }
 
 Professor createProfessor() {
-    cout << "Enter Professor ID: ";
+    std::cout << "Enter Professor ID (positive): ";
     int id;
-    cin >> id;
+    std::cin >> id;
 
-    cout << "Enter Professor Name: ";
-    string name;
-    cin >> name;
+    std::string name = readLine("Enter Professor Name (full): ");
+    std::string gender = readLine("Enter Gender (e.g., Male/Female/Other): ");
+    std::string email = readLine("Enter Email (e.g., name@example.com): ");
+    std::string phone = readLine("Enter Phone (digits): ");
+    std::string address = readLine("Enter Address (street, city): ");
+    std::string dateOfBirth = readLine("Enter Date of Birth (DD-MM-YYYY): ");
+    std::string subject = readLine("Enter Subject (e.g., Math): ");
 
-    cout << "Enter Subject: ";
-    string subject;
-    cin >> subject;
-
-    cout << "Enter Salary: ";
+    std::cout << "Enter Salary (>= 0): ";
     double salary;
-    cin >> salary;
+    std::cin >> salary;
 
-    return Professor(id, name, subject, salary);
+    return Professor(id, name, subject, salary, gender, email, phone, address, dateOfBirth);
 }
 
 void showStudentSummary(const StudentManager& manager) {
-    cout << endl;
-    cout << "Student Summary" << endl;
+    printHeader("Student Summary");
 
-    if (manager.total() == 0) {
-        cout << "No students added yet." << endl;
+    const int totalStudents = manager.total();
+    if (totalStudents == 0) {
+        std::cout << "No students added yet." << std::endl;
         return;
     }
 
     const Student* students = manager.list();
-    double total = 0.0;
-    double top = students[0].getGpa();
-    int topPos = 0;
+    double totalGpa = 0.0;
+    double topGpa = students[0].getGpa();
+    int topIndex = 0;
 
-    for (int i = 0; i < manager.total(); i++) {
-        total = total + students[i].getGpa();
-        if (students[i].getGpa() > top) {
-            top = students[i].getGpa();
-            topPos = i;
+    for (int i = 0; i < totalStudents; ++i) {
+        totalGpa += students[i].getGpa();
+        if (students[i].getGpa() > topGpa) {
+            topGpa = students[i].getGpa();
+            topIndex = i;
         }
     }
 
-    cout << "Total Students: " << manager.total() << endl;
-    cout << "Average GPA: " << (total / manager.total()) << endl;
-    cout << "Top Student: " << students[topPos].getName() << endl;
-    cout << "Top GPA: " << top << endl;
+    std::cout << "Total Students: " << totalStudents << std::endl;
+    std::cout << "Average GPA: " << (totalGpa / totalStudents) << std::endl;
+    std::cout << "Top Student: " << students[topIndex].getName() << std::endl;
+    std::cout << "Top GPA: " << topGpa << std::endl;
 }
 
 void showProfessorSummary(const ProfessorManager& manager) {
-    cout << endl;
-    cout << "Professor Summary" << endl;
+    printHeader("Professor Summary");
 
-    if (manager.total() == 0) {
-        cout << "No professors added yet." << endl;
+    const int totalProfessors = manager.total();
+    if (totalProfessors == 0) {
+        std::cout << "No professors added yet." << std::endl;
         return;
     }
 
     const Professor* professors = manager.list();
-    double total = 0.0;
+    double totalSalary = 0.0;
 
-    for (int i = 0; i < manager.total(); i++) {
-        total = total + professors[i].getSalary();
+    for (int i = 0; i < totalProfessors; ++i) {
+        totalSalary += professors[i].getSalary();
     }
 
-    cout << "Total Professors: " << manager.total() << endl;
-    cout << "Average Salary: " << (total / manager.total()) << endl;
+    std::cout << "Total Professors: " << totalProfessors << std::endl;
+    std::cout << "Average Salary: " << (totalSalary / totalProfessors) << std::endl;
 }
 
-void displayMenu() {
-    cout << endl;
-    cout << "Menu" << endl;
-    cout << "1 Add Student" << endl;
-    cout << "2 Display Students" << endl;
-    cout << "3 Search Student" << endl;
-    cout << "4 Delete Student" << endl;
-    cout << "5 Add Professor" << endl;
-    cout << "6 Display Professors" << endl;
-    cout << "7 Search Professor" << endl;
-    cout << "8 Delete Professor" << endl;
-    cout << "9 Student Summary" << endl;
-    cout << "10 Professor Summary" << endl;
-    cout << "11 Exit" << endl;
+void displayMenu(int studentCount, int professorCount) {
+    printHeader("Menu");
+    std::cout << "Students: " << studentCount << " | Professors: " << professorCount << std::endl;
+    std::cout << "1  Add Student" << std::endl;
+    std::cout << "2  List Students" << std::endl;
+    std::cout << "3  Find Student" << std::endl;
+    std::cout << "4  Remove Student" << std::endl;
+    std::cout << "5  Add Professor" << std::endl;
+    std::cout << "6  List Professors" << std::endl;
+    std::cout << "7  Find Professor" << std::endl;
+    std::cout << "8  Remove Professor" << std::endl;
+    std::cout << "9  Student Summary" << std::endl;
+    std::cout << "10 Professor Summary" << std::endl;
+    std::cout << "11 Exit" << std::endl;
 }
 
 int main() {
-    StudentManager manager;
+    StudentManager studentManager;
     ProfessorManager professorManager;
 
-    cout << "Student Management System" << endl;
+    printHeader("Student Management System");
 
     int choice = 0;
     do {
-        displayMenu();
+        displayMenu(studentManager.total(), professorManager.total());
 
-        cout << "Enter your choice (1-11): ";
-        cin >> choice;
+        std::cout << "Enter your choice (1-11): ";
+        std::cin >> choice;
 
         try {
             switch (choice) {
             case 1: {
                 Student newStudent = createStudent();
-                manager.add(newStudent);
-                cout << "Student added successfully." << endl;
+                studentManager.add(newStudent);
+                std::cout << "Student added successfully." << std::endl;
                 break;
             }
             case 2:
-                manager.showAll();
+                studentManager.showAll();
                 break;
             case 3: {
-                cout << "Enter Student ID to search: ";
+                std::cout << "Enter Student ID to find (positive): ";
                 int id;
-                cin >> id;
-                const Student* s = manager.getById(id);
+                std::cin >> id;
+                const Student* student = studentManager.getById(id);
 
-                if (s == nullptr) {
-                    cout << "Student with ID " << id << " not found." << endl;
+                if (student == nullptr) {
+                    std::cout << "Student with ID " << id << " not found." << std::endl;
                 } else {
-                    const Person* p = s;
-                    cout << "Student found:" << endl;
-                    p->display();
-                    cout << "Fee: " << p->calculateFees() << endl;
+                    std::cout << "Student found:" << std::endl;
+                    student->display();
+                    std::cout << "Fee: " << student->calculateFees() << std::endl;
                 }
                 break;
             }
             case 4: {
-                cout << "Enter Student ID to delete: ";
+                std::cout << "Enter Student ID to remove (positive): ";
                 int id;
-                cin >> id;
-                manager.removeById(id);
-                cout << "Student deleted successfully." << endl;
+                std::cin >> id;
+                studentManager.removeById(id);
+                std::cout << "Student deleted successfully." << std::endl;
                 break;
             }
             case 5: {
                 Professor newProfessor = createProfessor();
                 professorManager.add(newProfessor);
-                cout << "Professor added successfully." << endl;
+                std::cout << "Professor added successfully." << std::endl;
                 break;
             }
             case 6:
                 professorManager.showAll();
                 break;
             case 7: {
-                cout << "Enter Professor ID to search: ";
+                std::cout << "Enter Professor ID to find (positive): ";
                 int id;
-                cin >> id;
-                const Professor* p = professorManager.getById(id);
+                std::cin >> id;
+                const Professor* professor = professorManager.getById(id);
 
-                if (p == nullptr) {
-                    cout << "Professor with ID " << id << " not found." << endl;
+                if (professor == nullptr) {
+                    std::cout << "Professor with ID " << id << " not found." << std::endl;
                 } else {
-                    cout << "Professor found:" << endl;
-                    p->display();
-                    cout << "Fee: " << p->calculateFees() << endl;
+                    std::cout << "Professor found:" << std::endl;
+                    professor->display();
+                    std::cout << "Fee: " << professor->calculateFees() << std::endl;
                 }
                 break;
             }
             case 8: {
-                cout << "Enter Professor ID to delete: ";
+                std::cout << "Enter Professor ID to remove (positive): ";
                 int id;
-                cin >> id;
+                std::cin >> id;
                 professorManager.removeById(id);
-                cout << "Professor deleted successfully." << endl;
+                std::cout << "Professor deleted successfully." << std::endl;
                 break;
             }
             case 9:
-                showStudentSummary(manager);
+                showStudentSummary(studentManager);
                 break;
             case 10:
                 showProfessorSummary(professorManager);
                 break;
             case 11:
-                cout << "Exiting program. Goodbye." << endl;
+                std::cout << "Exiting program. Goodbye." << std::endl;
                 break;
             default:
-                cout << "Invalid choice. Try again." << endl;
+                std::cout << "Invalid choice. Try again." << std::endl;
                 break;
             }
         } catch (const SimpleError& errorInfo) {
-            cout << "[Error] " << errorInfo.what() << endl;
+            std::cout << "[Error] " << errorInfo.what() << std::endl;
         }
     } while (choice != 11);
 
