@@ -2,29 +2,35 @@
 
 #include <iostream>
 
-using namespace std;
+Student::Student() = default;
 
-Student::Student() {
-    branch = "Undeclared";
-    semester = 1;
-    gpa = 0.0;
-}
-
-Student::Student(int id, const string& name, const string& branch, int sem, double gpa)
-{
-    setId(id);
-    setName(name);
-    this->branch = "Undeclared";
-    semester = 1;
-    this->gpa = 0.0;
+Student::Student(int id,
+                 const std::string& name,
+                 const std::string& branch,
+                 int sem,
+                 double gpa,
+                 int rollNumber,
+                 const std::string& gender,
+                 const std::string& email,
+                 const std::string& phone,
+                 const std::string& address,
+                 const std::string& dateOfBirth)
+    : Person(id, name, gender, email, phone, address, dateOfBirth) {
+    if (rollNumber > 0) {
+        setRollNumber(rollNumber);
+    }
     setBranch(branch);
     setSemester(sem);
     setGpa(gpa);
 }
 
-Student::~Student() {}
+Student::~Student() = default;
 
-string Student::getBranch() const {
+int Student::getRollNumber() const {
+    return rollNumber;
+}
+
+std::string Student::getBranch() const {
     return branch;
 }
 
@@ -36,7 +42,14 @@ double Student::getGpa() const {
     return gpa;
 }
 
-void Student::setBranch(const string& branch) {
+void Student::setRollNumber(int rollNumber) {
+    if (rollNumber <= 0) {
+        throw SimpleError("Roll number must be a positive integer.");
+    }
+    this->rollNumber = rollNumber;
+}
+
+void Student::setBranch(const std::string& branch) {
     if (branch.empty()) {
         throw SimpleError("Branch cannot be empty.");
     }
@@ -57,18 +70,24 @@ void Student::setGpa(double gpa) {
     this->gpa = gpa;
 }
 
-void Student::updateData(const string& branch, int sem, double gpa) {
+void Student::updateData(const std::string& branch, int sem, double gpa) {
     setBranch(branch);
     setSemester(sem);
     setGpa(gpa);
 }
 
 void Student::display() const {
-    cout << "Student ID: " << id << endl;
-    cout << "Student Name: " << name << endl;
-    cout << "Branch: " << branch << endl;
-    cout << "Semester: " << semester << endl;
-    cout << "GPA: " << gpa << endl;
+    std::cout << "Student ID: " << getId() << std::endl;
+    std::cout << "Student Name: " << getName() << std::endl;
+    std::cout << "Gender: " << getGender() << std::endl;
+    std::cout << "Email: " << getEmail() << std::endl;
+    std::cout << "Phone: " << getPhone() << std::endl;
+    std::cout << "Address: " << getAddress() << std::endl;
+    std::cout << "Date of Birth: " << getDateOfBirth() << std::endl;
+    std::cout << "Roll Number: " << rollNumber << std::endl;
+    std::cout << "Branch: " << branch << std::endl;
+    std::cout << "Semester: " << semester << std::endl;
+    std::cout << "GPA: " << gpa << std::endl;
 }
 
 double Student::calculateFees() const {

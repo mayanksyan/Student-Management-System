@@ -2,26 +2,25 @@
 
 #include <iostream>
 
-using namespace std;
+Professor::Professor() = default;
 
-Professor::Professor() {
-    subject = "Unassigned";
-    salary = 0.0;
-}
-
-Professor::Professor(int id, const string& name, const string& subject, double salary)
-{
-    setId(id);
-    setName(name);
-    this->subject = "Unassigned";
-    this->salary = 0.0;
+Professor::Professor(int id,
+                     const std::string& name,
+                     const std::string& subject,
+                     double salary,
+                     const std::string& gender,
+                     const std::string& email,
+                     const std::string& phone,
+                     const std::string& address,
+                     const std::string& dateOfBirth)
+    : Person(id, name, gender, email, phone, address, dateOfBirth) {
     setSubject(subject);
     setSalary(salary);
 }
 
-Professor::~Professor() {}
+Professor::~Professor() = default;
 
-string Professor::getSubject() const {
+std::string Professor::getSubject() const {
     return subject;
 }
 
@@ -29,7 +28,7 @@ double Professor::getSalary() const {
     return salary;
 }
 
-void Professor::setSubject(const string& subject) {
+void Professor::setSubject(const std::string& subject) {
     if (subject.empty()) {
         throw SimpleError("Subject cannot be empty.");
     }
@@ -44,10 +43,15 @@ void Professor::setSalary(double salary) {
 }
 
 void Professor::display() const {
-    cout << "Professor ID: " << id << endl;
-    cout << "Professor Name: " << name << endl;
-    cout << "Subject: " << subject << endl;
-    cout << "Monthly Salary: " << salary << endl;
+    std::cout << "Professor ID: " << getId() << std::endl;
+    std::cout << "Professor Name: " << getName() << std::endl;
+    std::cout << "Gender: " << getGender() << std::endl;
+    std::cout << "Email: " << getEmail() << std::endl;
+    std::cout << "Phone: " << getPhone() << std::endl;
+    std::cout << "Address: " << getAddress() << std::endl;
+    std::cout << "Date of Birth: " << getDateOfBirth() << std::endl;
+    std::cout << "Subject: " << subject << std::endl;
+    std::cout << "Monthly Salary: " << salary << std::endl;
 }
 
 double Professor::calculateFees() const {
